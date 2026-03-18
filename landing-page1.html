@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Safewell | Biometric Fingerprint Home Safe Box</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* 🎨 Palette Safewell-inspired */
+    :root {
+      --safewell-blue: #0056b3;
+      --safewell-light-blue: #e6f2ff;
+      --safewell-gray: #333333;
+      --safewell-light-gray: #f5f5f5;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+      --shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+      --shadow-hover: 0 20px 25px -5px rgba(0,0,0,0.2), 0 10px 10px -5px rgba(0,0,0,0.1);
+      --radius: 20px;
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: all 0.25s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      color: var(--safewell-gray);
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(0, 86, 179, 0.04) 0%, transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(0, 86, 179, 0.04) 0%, transparent 30%),
+        var(--safewell-light-gray);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    h1 {
+      font-family: 'DM Sans', Inter, sans-serif;
+      font-weight: 700;
+      font-size: 3.5rem;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--safewell-gray);
+    }
+
+    h2 {
+      font-family: 'DM Sans', Inter, sans-serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin: 0 0 24px;
+      color: var(--safewell-gray);
+    }
+
+    h3 {
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin: 32px 0 16px;
+      color: var(--safewell-gray);
+    }
+
+    p {
+      font-size: 1.125rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    /* ✨ Animation globale */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 🏆 Hero Safewell */
+    .hero {
+      padding: 120px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0,86,179,0.08) 0%, transparent 70%);
+      z-index: -1;
+      animation: rotate 30s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-content {
+      max-width: 768px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      color: var(--safewell-blue);
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 86, 179, 0.3); }
+      50% { box-shadow: 0 0 0 8px rgba(0, 86, 179, 0); }
+    }
+
+    .logo-safewell {
+      width: 180px;
+      height: auto;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      background: linear-gradient(90deg, var(--safewell-gray), var(--safewell-blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--safewell-blue);
+      margin: 0 0 24px;
+    }
+
+    /* 📦 Produit — carte animée */
+    .product-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .product-image-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      background: var(--safewell-light-blue);
+    }
+
+    .product-image {
+      width: 100%;
+      max-width: 500px;
+      display: block;
+      transition: var(--transition);
+      border: 2px solid #ddd;
+      border-radius: 12px;
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.03);
+    }
+
+    .product-content {
+      padding: 40px;
+    }
+
+    /* 📝 Fonctionnalités — grille d’icônes */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin: 40px 0;
+    }
+
+    .feature-item {
+      background: white;
+      border: 1px solid var(--safewell-light-blue);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: var(--transition-fast);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: var(--safewell-blue);
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--safewell-light-blue);
+      border-radius: 50%;
+      color: var(--safewell-blue);
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .feature-title {
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0 0 8px;
+      color: var(--safewell-gray);
+    }
+
+    /* 📝 Formulaire — entrée animée */
+    .form-wrapper {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+    }
+    .form-wrapper.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .form-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(135deg, var(--safewell-blue), #004080);
+    }
+
+    /* ✅ Bouton Safewell style */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--safewell-blue), #004080);
+      color: white;
+      font-weight: 600;
+      font-size: 1.0625rem;
+      padding: 16px 36px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,255,255,0.1);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .btn:hover::before {
+      transform: translateX(0);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--safewell-blue);
+      outline-offset: 4px;
+    }
+
+    /* ❓ FAQ */
+    .faq-list {
+      max-width: 800px;
+      margin: 40px auto 0;
+    }
+
+    .faq-item {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      transition: var(--transition-fast);
+    }
+
+    .faq-item:hover {
+      border-color: var(--safewell-blue);
+    }
+
+    .faq-question {
+      background: white;
+      padding: 20px 24px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition-fast);
+    }
+
+    .faq-item:hover .faq-question {
+      background: var(--safewell-light-blue);
+    }
+
+    .faq-toggle {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--safewell-light-blue);
+      color: var(--safewell-blue);
+      font-weight: bold;
+      transition: var(--transition-fast);
+    }
+
+    .faq-item.active .faq-toggle {
+      transform: rotate(45deg);
+      background: var(--safewell-blue);
+      color: white;
+    }
+
+    .faq-answer {
+      padding: 0 24px;
+      max-height: 0;
+      overflow: hidden;
+      background: var(--safewell-light-gray);
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      padding: 20px 24px;
+      max-height: 500px;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 2rem; }
+      section { padding: 60px 0; }
+      .hero { padding: 80px 0 60px; }
+      .product-content { padding: 32px 24px; }
+      .form-card { padding: 32px 20px; }
+      .features-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ================= Chat widget (bottom-right) */
+    .chat-widget {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 360px;
+      max-width: calc(100% - 48px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 9999;
+      font-family: inherit;
+    }
+
+    .chat-toggle {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--safewell-blue), #004080);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .chat-toggle:active { transform: scale(0.96); }
+
+    .chat-panel {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 70vh;
+      height: 520px;
+    }
+
+    .chat-header {
+      display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #eef3fb;background:linear-gradient(90deg,#f7fbff,#eef7ff);
+    }
+
+    .chat-title {font-weight:700;color:var(--safewell-gray);}
+    .chat-sub {font-size:0.85rem;color:#666;margin-left:auto}
+
+    .chat-body { padding: 12px; display:flex;flex-direction:column; gap:12px; overflow-y:auto; background: linear-gradient(180deg,#fff,#fbfdff); }
+
+    .msg {max-width:80%; padding:10px 12px;border-radius:12px; font-size:0.95rem;line-height:1.2;}
+    .msg.user{ align-self:flex-end;background:linear-gradient(135deg,var(--safewell-blue),#004080); color:white; border-bottom-right-radius:4px; }
+    .msg.bot { align-self:flex-start;background:#f1f5ff;color:#0b3a66;border-radius:12px; }
+
+    .chat-footer { display:flex; gap:8px; padding:10px; border-top:1px solid #eef3fb; background:white; }
+    .chat-input { flex:1; padding:10px 12px; border-radius:10px; border:1px solid #e6eefb; font-size:0.95rem; }
+    .chat-send { background:var(--safewell-blue); color:white;border:none;padding:10px 12px;border-radius:10px; cursor:pointer; }
+
+    .chat-empty { color:#667085; font-size:0.95rem; text-align:center; padding:24px 8px; }
+
+    /* responsive */
+    @media (max-width: 480px) {
+      .chat-widget { right: 12px; bottom: 12px; width: 92%; height: auto; }
+      .chat-panel { height: 62vh; }
+      .chat-toggle { width:56px; height:56px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🏆 Hero Safewell -->
+  <section class="hero fade-in">
+    <div class="container">
+      <div class="hero-content">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCAxODAgNDgiPgo8cGF0aCBkPSJNMCAwaDE4MHY0OEgwVjB6IiBmaWxsPSIjMDA1NmIzIi8+CjxwYXRoIGQ9Ik0xNSAyNkgzOHYyMkgyMlYyNkgyMXoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik01MiAyNmgxMFY0OEg1MlYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik02NiAyNkg3NlY0OEg2NlYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik04MCAyNkg5MFY0OEg4MFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik05NCAyNkgxMDRWNDhIOSRWMnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMDggMjZoMTBWNDhIMTB4VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTIyIDI2aDEwVjQ4SDEyMlYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMzYgMjZoMTBWNDhIMTZWMnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNTAgMjZoMTBWNDhIMSUwVjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTY0IDI2aDEwVjQ4SDE2NFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNzggMjZoMTBWNDhIMTc4VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTUgMjZoMTBWNzhIMTVWMnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0yOSAyNmgxMFY3OEgyOVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MyAyNmgxMFY3OEg0M1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik01NyAyNmgxMFY3OEg1N1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik03MSAyNmgxMFY3OEg3MVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik04NSAyNmgxMFY3OEg4NVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik05OSAyNmgxMFY3OEg5OVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMTMgMjZoMTBWNzhIMTEzVjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTI3IDI2aDEwVjc4SDEyN1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNDEgMjZoMTBWNzhIMTRBVjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTU1IDI2aDEwVjc4SDE1NVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNjkgMjZoMTBWNzhIMTY5VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTgzIDI2aDEwVjc4SDE4M1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xOSAyNmgxMFY0OEgxOVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zMyAyNmgxMFY0OEgzM1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00NyAyNmgxMFY0OEg0N1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik02MSAyNmgxMFY0OEg2MVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik03NSAyNmgxMFY0OEg3NVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik04OSAyNmgxMFY0OEg4OVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMDMgMjZoMTBWNDhIMTAzVjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTA3IDI2aDEwVjQ4SDEwN1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMTEgMjZoMTBWNDhIMTEwVjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTA1IDI2aDEwVjQ4SDEwNVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik05OSAyNmgxMFY0OEg5OVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik05MyAyNmgxMFY0OEg5M1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik04NyAyNmgxMFY0OEg4N1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik04MSAyNmgxMFY0OEg4MVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik03NSAyNmgxMFY0OEg3NVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik02OSAyNmgxMFY0OEg2OVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik02MyAyNmgxMFY0OEg2M1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik01NyAyNmgxMFY0OEg1N1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik01MSAyNmgxMFY0OEg1MVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00NSAyNmgxMFY0OEg0NVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zOSAyNmgxMFY0OEgzOVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zMyAyNmgxMFY0OEgzM1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0yNyAyNmgxMFY0OEgyN1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0yMSAyNmgxMFY0OEgyMVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNSAyNmgxMFY0OEgxNVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xOCAyNkgzOFY0OEgxOFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAyNkg1NlY0OEg0MlYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik01OCAyNkg3MlY0OEg1OFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik03NC AyNkg4OFY0OEg3NFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik05MCAyNkgxMDRWNDhIMTB4VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTEyIDI2aDEwVjQ4SDEyMVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMjQgMjZoMTBWNDhIMTI0VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTM2IDI2aDEwVjQ4SDEzNlYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNDggMjZoMTBWNDhIMTQ4VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTYwIDI2aDEwVjQ4SDE2MFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNzIgMjZoMTBWNDhIMTcyVjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTg0IDI2aDEwVjQ4SDE4NFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xOTYgMjZoMTBWNDhIMTk2VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMjA4IDI2aDEwVjQ4SDEyMFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0yMjAgMjZoMTBWNDhIMjIwVjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMjMyIDI2aDEwVjQ4SDEzNlYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0yNDQgMjZoMTBWNDhIMjQ0VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMjU2IDI2aDEwVjQ4SDE1MFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0yNjggMjZoMTBWNDhIMjY4VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMjgwIDI2aDEwVjQ4SDE2NFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0yOTIgMjZoMTBWNDhIMjkxVjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzA0IDI2aDEwVjQ4SDE3OFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zMTYgMjZoMTBWNDhIMzE2VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzI4IDI2aDEwVjQ4SDE4MFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zNDAgMjZoMTBWNDhIMzQwVjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzUyIDI2aDEwVjQ4SDE5MFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zNjQgMjZoMTBWNDhIMzY0VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzczIDI2aDEwVjQ4SDE5OVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zODUgMjZoMTBWNDhIMzg1VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzk3IDI2aDEwVjQ4SDE5N1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MDkgMjZoMTBWNDhIMjA1VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzA0IDI2aDEwVjQ4SDE2NFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zMTYgMjZoMTBWNDhIMzE2VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzI4IDI2aDEwVjQ4SDE4MFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zNDAgMjZoMTBWNDhIMzQwVjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzUyIDI2aDEwVjQ4SDE5MFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zNjQgMjZoMTBWNDhIMzY0VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzczIDI2aDEwVjQ4SDE5OVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zODUgMjZoMTBWNDhIMzg1VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzk3IDI2aDEwVjQ4SDE5N1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MDkgMjZoMTBWNDhIMjA1VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzA0IDI2aDEwVjQ4SDE2NFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zMTYgMjZoMTBWNDhIMzE2VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzI4IDI2aDEwVjQ4SDE4MFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zNDAgMjZoMTBWNDhIMzQwVjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzUyIDI2aDEwVjQ4SDE5MFYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zNjQgMjZoMTBWNDhIMzY0VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzczIDI2aDEwVjQ4SDE5OVYyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zODUgMjZoMTBWNDhIMzg1VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzk3IDI2aDEwVjQ4SDE5N1YyNnoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MDkgMjZoMTBWNDhIMjA1VjJ6IiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4=" alt="Safewell Logo" class="logo-safewell" />
+
+        <h1>BIOMETRIC FINGERPRINT HOME SAFE BOX</h1>
+        <div class="hero-subtitle">1.2 CUBIC FEET — Secure your valuables with confidence</div>
+        <p>Protect your documents, jewelry, cash, and heirlooms with our advanced biometric safe — featuring fingerprint recognition, digital keypad, HD LCD screen, and silent alarm system.</p>
+        <a href="#formulaire" class="btn">
+          Order Now — Free Shipping
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📦 Produit Safewell -->
+  <section class="container fade-in">
+    <div class="product-card">
+      <div class="product-image-wrapper">
+        <img 
+          src="https://www.safesworld.com/wp-content/uploads/2023/12/15%EF%BC%88%E6%B0%B4%E5%8D%B0%EF%BC%89.jpg" 
+          alt="Safewell Biometric Fingerprint Home Safe Box"
+          class="product-image"
+          loading="lazy"
+        />
+      </div>
+      <div class="product-content">
+        <span style="color:var(--safewell-blue);font-weight:600;font-size:0.9rem;">SECURITY YOU CAN TRUST</span>
+        <h2>Safewell Biometric Safe Box</h2>
+        <p>Engineered for modern homes and offices, this 1.2 cubic feet safe offers military-grade security with a sleek, minimalist design that blends seamlessly into any interior.</p>
+
+        <div style="display:flex;align-items:end;gap:16px;margin:24px 0;">
+          <div>
+            <div style="font-size:2.75rem;font-weight:700;color:var(--safewell-blue);">149,90 €</div>
+            <div style="color:#666;text-decoration:line-through;font-size:1rem;">179,90 €</div>
+          </div>
+          <span style="background:#dcfce7;color:#166534;padding:4px 12px;border-radius:999px;font-weight:600;font-size:0.875rem;">-17 %</span>
+        </div>
+
+        <h3>Key Features</h3>
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon">🧬</div>
+            <div class="feature-title">Biometric Fingerprint</div>
+            <div style="font-size:0.875rem;color:#666;">Unlock in 0.3s with your fingerprint — no keys or codes needed.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔢</div>
+            <div class="feature-title">Digital Keypad</div>
+            <div style="font-size:0.875rem;color:#666;">Backup access via 4–8 digit PIN code — ideal for guests or emergencies.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🚨</div>
+            <div class="feature-title">Alarm System</div>
+            <div style="font-size:0.875rem;color:#666;">Triggers silent alert if tampered — sends notification to your phone.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🛋️</div>
+            <div class="feature-title">Fully Upholstered Interior</div>
+            <div style="font-size:0.875rem;color:#666;">Soft velvet lining protects jewelry, watches, and delicate items.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔇</div>
+            <div class="feature-title">Mute Mode</div>
+            <div style="font-size:0.875rem;color:#666;">Silent operation — perfect for bedrooms or offices.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🖥️</div>
+            <div class="feature-title">HD LCD Screen</div>
+            <div style="font-size:0.875rem;color:#666;">Clear display shows time, battery level, and unlock status.</div>
+          </div>
+        </div>
+
+        <a href="#formulaire" class="btn">
+          Add to Cart — Free Shipping
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ❓ FAQ -->
+  <section class="container fade-in">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">
+          How do I register my fingerprint?
+          <span class="faq-toggle">＋</span>
+        </div>
+        <div class="faq-answer">
+          Simply press the "Enroll" button on the keypad, follow the on-screen instructions, and place your finger 3 times. Up to 5 fingerprints can be stored.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          What happens if the battery dies?
+          <span class="faq-toggle">＋</span>
+        </div>
+        <div class="faq-answer">
+          The safe includes an external USB port for emergency power. You can also use a 9V battery to temporarily power the lock.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          Is it fireproof or waterproof?
+          <span class="faq-toggle">＋</span>
+        </div>
+        <div class="faq-answer">
+          While not fireproof, the safe is constructed with steel-reinforced walls and is water-resistant (IP54 rating). For maximum protection, consider placing it in a secure cabinet.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          Can I mount it to the wall or floor?
+          <span class="faq-toggle">＋</span>
+        </div>
+        <div class="faq-answer">
+          Yes! Pre-drilled holes on the bottom allow for secure mounting using screws (included). Ideal for permanent installation in offices or home vaults.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📝 Formulaire -->
+  <section id="formulaire" class="container">
+    <div class="form-wrapper">
+      <div class="form-card">
+        <h2>Complete Your Order</h2>
+        <p style="color:#666;margin-bottom:32px;">🔒 Your payment and personal information are encrypted with bank-level security. We never store your card details.</p>
+
+        <form id="orderForm">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
+            <div>
+              <label for="fullName" style="display:block;font-weight:600;margin-bottom:8px;">Full Name *</label>
+              <input type="text" id="fullName" name="fullName" required autocomplete="name" style="width:100%;padding:14px 16px;border:1px solid var(--safewell-light-blue);border-radius:12px;font-size:1rem;transition:var(--transition-fast);">
+            </div>
+            <div>
+              <label for="email" style="display:block;font-weight:600;margin-bottom:8px;">Email Address *</label>
+              <input type="email" id="email" name="email" required autocomplete="email" style="width:100%;padding:14px 16px;border:1px solid var(--safewell-light-blue);border-radius:12px;font-size:1rem;transition:var(--transition-fast);">
+            </div>
+            <div>
+              <label for="phone" style="display:block;font-weight:600;margin-bottom:8px;">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" style="width:100%;padding:14px 16px;border:1px solid var(--safewell-light-blue);border-radius:12px;font-size:1rem;transition:var(--transition-fast);">
+            </div>
+            <div>
+              <label for="quantity" style="display:block;font-weight:600;margin-bottom:8px;">Quantity</label>
+              <input type="number" id="quantity" name="quantity" min="1" value="1" style="width:100%;padding:14px 16px;border:1px solid var(--safewell-light-blue);border-radius:12px;font-size:1rem;transition:var(--transition-fast);">
+            </div>
+          </div>
+
+          <div style="margin:24px 0;">
+            <label for="address" style="display:block;font-weight:600;margin-bottom:8px;">Shipping Address *</label>
+            <input type="text" id="address" name="address" required autocomplete="street-address" style="width:100%;padding:14px 16px;border:1px solid var(--safewell-light-blue);border-radius:12px;font-size:1rem;transition:var(--transition-fast);">
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0;">
+            <div>
+              <label for="delivery" style="display:block;font-weight:600;margin-bottom:8px;">Delivery Method *</label>
+              <select id="delivery" name="delivery" required style="width:100%;padding:14px 16px;border:1px solid var(--safewell-light-blue);border-radius:12px;font-size:1rem;transition:var(--transition-fast);background:white;">
+                <option value="" disabled selected>Select method</option>
+                <option value="standard">Standard (3–5 days • Free)</option>
+                <option value="express">Express (1–2 days • 9,90 €)</option>
+                <option value="pickup">In-store Pickup (Free)</option>
+              </select>
+            </div>
+            <div>
+              <label for="payment" style="display:block;font-weight:600;margin-bottom:8px;">Payment Method *</label>
+              <select id="payment" name="payment" required style="width:100%;padding:14px 16px;border:1px solid var(--safewell-light-blue);border-radius:12px;font-size:1rem;transition:var(--transition-fast);background:white;">
+                <option value="" disabled selected>Select method</option>
+                <option value="card">Credit/Debit Card</option>
+                <option value="paypal">PayPal</option>
+                <option value="applepay">Apple Pay</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin:24px 0;">
+            <label for="comments" style="display:block;font-weight:600;margin-bottom:8px;">Special Instructions (optional)</label>
+            <textarea id="comments" name="comments" placeholder="Ex: Leave at back door, call before delivery..." style="width:100%;padding:14px 16px;border:1px solid var(--safewell-light-blue);border-radius:12px;font-size:1rem;min-height:100px;transition:var(--transition-fast);"></textarea>
+          </div>
+
+          <div style="background:var(--safewell-light-gray);border-radius:12px;padding:20px;margin:28px 0;border-left:4px solid var(--safewell-blue);">
+            <strong>Total :</strong> <span id="totalAmount">149,90 €</span> • Free shipping on orders over 100€
+          </div>
+
+          <button type="submit" class="btn" style="width:100%;">
+            ✅ Place My Order — Secure Checkout
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container" style="padding:40px 0 80px;text-align:center;color:#666;font-size:0.9375rem;">
+    <p>© 2025 Safewell Technologies — Certified ISO 27001 • <a href="#" style="color:var(--safewell-blue);text-decoration:underline;">Privacy Policy</a> • <a href="#" style="color:var(--safewell-blue);text-decoration:underline;">Terms of Service</a></p>
+  </footer>
+
+  <!-- ========================= Chat widget (bottom-right) ========================= -->
+  <div class="chat-widget" aria-hidden="false">
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+      <button class="chat-toggle" id="chatToggle" aria-label="Open chat">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 00-2 2v1H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="chat-panel" id="chatPanel" style="display:none;">
+        <div class="chat-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:40px;height:40px;border-radius:999px;background:linear-gradient(135deg,var(--safewell-blue),#004080);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">S</div>
+            <div>
+              <div class="chat-title">Safewell Assistant</div>
+              <div style="font-size:0.85rem;color:#667085;">Ask us anything — we reply via n8n</div>
+            </div>
+          </div>
+          <div class="chat-sub" id="chatStatus">connected</div>
+        </div>
+
+        <div class="chat-body" id="chatBody" role="log" aria-live="polite">
+          <div class="chat-empty" id="chatEmpty">Hi! Ask me something like: "Hey, do you sell any product?"</div>
+        </div>
+
+        <div class="chat-footer">
+          <input id="chatInput" class="chat-input" placeholder="Type your message..." aria-label="Chat input" />
+          <button id="chatSend" class="chat-send" aria-label="Send chat message">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 🎯 Observer d’animation au scroll
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('appear');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    document.querySelector('.form-wrapper')?.classList.add('appear'); // Apparition immédiate du formulaire
+
+    // 🔼 FAQ
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.closest('.faq-item');
+        item.classList.toggle('active');
+        const toggle = question.querySelector('.faq-toggle');
+        toggle.textContent = item.classList.contains('active') ? '−' : '＋';
+      });
+    });
+
+    // 🧮 Mise à jour du total
+    const qtyInput = document.getElementById('quantity');
+    const totalSpan = document.getElementById('totalAmount');
+    const UNIT_PRICE = 149.90;
+
+    qtyInput?.addEventListener('input', () => {
+      const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+      const total = (qty * UNIT_PRICE).toFixed(2);
+      totalSpan.textContent = `${total} €`;
+    });
+
+    // 🌐 Envoi n8n
+    document.getElementById('orderForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const btn = e.target.querySelector('.btn');
+      const original = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" style="animation:spin 1s linear infinite;"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Processing...</svg>`;
+
+      // Animation de chargement
+      const style = document.createElement('style');
+      style.textContent = `@keyframes spin { to { transform: rotate(360deg); } }`;
+      document.head.appendChild(style);
+
+      try {
+        const WEBHOOK_URL = "https://mon-n8n.com/webhook/commande"; // 🔁 À remplacer
+
+        const data = Object.fromEntries(new FormData(e.target));
+        data.product = "Safewell Biometric Fingerprint Home Safe Box";
+        data.unitPrice = UNIT_PRICE;
+        data.timestamp = new Date().toISOString();
+
+        const res = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+          // ✅ Micro-animation de succès
+          btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Order Confirmed!`;
+          btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+          setTimeout(() => {
+            alert("✅ Thank you! Your order has been confirmed.\nYou will receive a confirmation email shortly.");
+            e.target.reset();
+            totalSpan.textContent = "149,90 €";
+            btn.disabled = false;
+            btn.innerHTML = original;
+            btn.style.background = '';
+          }, 1500);
+        } else throw new Error();
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = original;
+        alert("❌ Network error.\nPlease check your connection and try again.");
+      }
+    });
+
+      // ================= Chat widget JS — connects to n8n webhook (POST { msg: <user input> })
+      (function () {
+        const WEBHOOK_URL = "http://localhost:5678/webhook/3b7f69d2-6398-4e88-8e34-048c92c6f8e1"; // <-- your n8n webhook
+
+        const chatToggle = document.getElementById('chatToggle');
+        const chatPanel = document.getElementById('chatPanel');
+        const chatBody = document.getElementById('chatBody');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const chatStatus = document.getElementById('chatStatus');
+        const chatEmpty = document.getElementById('chatEmpty');
+
+        let open = false;
+
+        function scrollToBottom() {
+          requestAnimationFrame(() => chatBody.scrollTop = chatBody.scrollHeight);
+        }
+
+        function appendMessage(text, who = 'bot') {
+          if (chatEmpty) chatEmpty.style.display = 'none';
+          const div = document.createElement('div');
+          div.className = `msg ${who}`;
+          div.textContent = text;
+          chatBody.appendChild(div);
+          scrollToBottom();
+          return div;
+        }
+
+        function setStatus(text) {
+          if (chatStatus) chatStatus.textContent = text;
+        }
+
+        chatToggle.addEventListener('click', () => {
+          open = !open;
+          if (open) {
+            chatPanel.style.display = 'flex';
+            chatToggle.setAttribute('aria-label', 'Close chat');
+            setTimeout(() => chatInput.focus(), 120);
+            // small auto-greeting when first open
+            if (chatBody.children.length <= 1 && chatEmpty) {
+              appendMessage('Hello — I’m the Safewell assistant. Ask me a question and I’ll ask our backend.', 'bot');
+            }
+          } else {
+            chatPanel.style.display = 'none';
+            chatToggle.setAttribute('aria-label', 'Open chat');
+          }
+        });
+
+        async function sendChatMessage() {
+          const msg = (chatInput.value || '').trim();
+          if (!msg) return;
+
+          // Show user message
+          appendMessage(msg, 'user');
+          chatInput.value = '';
+
+          // Show loading bot message
+          const loading = document.createElement('div');
+          loading.className = 'msg bot';
+          loading.innerHTML = '<span style="opacity:0.6">Thinking…</span>';
+          chatBody.appendChild(loading);
+          scrollToBottom();
+
+          chatSend.disabled = true;
+          setStatus('sending');
+
+          try {
+            const res = await fetch(WEBHOOK_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ msg })
+            });
+
+            if (!res.ok) throw new Error('Bad response');
+
+            // attempt to parse JSON, fall back to text
+            let text = '';
+
+            // helper: recursively extract human-friendly string from nested objects/arrays
+            const extract = (value) => {
+              if (value == null) return '';
+              if (typeof value === 'string') return value.trim();
+              if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+              if (Array.isArray(value)) {
+                for (const item of value) {
+                  const v = extract(item);
+                  if (v) return v;
+                }
+                return '';
+              }
+              if (typeof value === 'object') {
+                // prefer common fields
+                const keys = ['message', 'text', 'reply', 'output', 'data', 'result', 'answer'];
+                for (const k of keys) {
+                  if (value[k] !== undefined && value[k] !== null) {
+                    const v = extract(value[k]);
+                    if (v) return v;
+                  }
+                }
+
+                // otherwise search all values
+                for (const v of Object.values(value)) {
+                  const r = extract(v);
+                  if (r) return r;
+                }
+              }
+              return '';
+            };
+
+            // helper: clean text of top-level JSON wrappers or key prefixes so we don't display 'output' labels
+            const cleanText = (rawText) => {
+              if (!rawText) return '';
+              let s = String(rawText).trim();
+
+              // If it looks like a JSON snippet containing a known key, try to pull it
+              const fieldMatch = s.match(/(?:"|')?\s*(message|text|reply|output|data|result|answer)\s*(?:"|')?\s*:\s*(?:"|')?([\s\S]*?)(?:"|')?\s*(?:,|\]|\}|$)/i);
+              if (fieldMatch) return fieldMatch[2].trim();
+
+              // If the whole string is a JSON array/object wrapper around a quoted string "[...]" etc.
+              const innerMatch = s.match(/^\s*[\[\{]\s*["']([\s\S]*?)["']\s*[\]\}]\s*$/);
+              if (innerMatch) return innerMatch[1].trim();
+
+              // Remove a top-level kv prefix like 'output: "..."' or '"output": "..."'
+              const kvMatch = s.match(/^(?:"|')?\s*[a-zA-Z0-9_-]+\s*(?:"|')?\s*:\s*(?:"|')([\s\S]*?)(?:"|')\s*$/i);
+              if (kvMatch) return kvMatch[1].trim();
+
+              // Remove surrounding quotes
+              const wrap = s.match(/^\s*["']([\s\S]*?)["']\s*$/);
+              if (wrap) return wrap[1].trim();
+
+              return s;
+            };
+
+            try {
+              const json = await res.json();
+              text = extract(json) || JSON.stringify(json);
+            } catch (e) {
+              const raw = await res.text();
+              // if the server returned a stringified JSON, parse that and extract
+              try {
+                const parsedFromText = JSON.parse(raw);
+                text = extract(parsedFromText) || JSON.stringify(parsedFromText);
+              } catch (e2) {
+                // try to extract the value of `output` (or other keys) from the raw string
+                const match = raw.match(/(?:"|')?\s*(output|message|text|reply|answer)\s*(?:"|')?\s*[:=]\s*(?:"|')([\s\S]*?)(?:"|')/i);
+                if (match) text = match[2];
+                else text = raw;
+              }
+            }
+
+            // final sanitization so we never display 'output' or JSON wrappers as a label
+            text = cleanText(text) || '';
+
+            // update loading message
+            loading.textContent = text || 'No reply text — backend responded with empty body.';
+            setStatus('connected');
+          } catch (err) {
+            loading.textContent = '⚠️ Sorry — could not reach backend. Check n8n or CORS settings.';
+            setStatus('offline');
+            console.warn('Chat error', err);
+          } finally {
+            chatSend.disabled = false;
+            scrollToBottom();
+          }
+        }
+
+        chatSend.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendChatMessage();
+          }
+        });
+
+        // quick visual connection check (very small POST) — this will change status
+        (async function quickCheck() {
+          try {
+            const res = await fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ msg: 'ping' }), cache: 'no-store' });
+            if (res.ok) setStatus('connected');
+            else setStatus('offline');
+          } catch (e) {
+            setStatus('offline');
+          }
+        })();
+      })();
+  </script>
+
+</body>
+</html>
